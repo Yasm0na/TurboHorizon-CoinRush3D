@@ -1,0 +1,91 @@
+/* style.css - HUD, overlay menu and page styling for Turbo Horizon: Coin Rush 3D */
+
+/* Page: full-screen canvas, no scrollbars, dark background. */
+body { margin: 0; overflow: hidden; font-family: 'Segoe UI', system-ui, sans-serif; background: #0b1120; }
+/* HUD: three info panels (left / centre / right) laid over the 3D view. */
+#hud {
+  position: absolute; top: 14px; left: 14px; right: 14px;
+  display: flex; justify-content: space-between; pointer-events: none;
+  color: #fff; text-shadow: 0 2px 5px rgba(0,0,0,0.9);
+}
+/* Semi-transparent panel look used by the HUD boxes. */
+.panel {
+  background: rgba(10, 16, 30, 0.82); padding: 10px 16px;
+  border-radius: 12px; border: 1px solid rgba(255,255,255,0.16);
+}
+/* Text rows and colour helper classes used by the HUD. */
+.stat { font-size: 16px; font-weight: 700; margin: 4px 0; }
+.gold { color: #fbbf24; }
+.cyan { color: #38bdf8; }
+.green { color: #4ade80; }
+.danger { color: #f87171; }
+.purple { color: #c084fc; }
+.orange { color: #fb923c; }
+/* Distance progress bar. */
+#progressWrap {
+  position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+  width: 240px; pointer-events: none; text-align: center;
+}
+#progressBarBg {
+  width: 100%; height: 8px; background: rgba(255,255,255,0.15);
+  border-radius: 99px; overflow: hidden; margin-top: 6px;
+}
+#progressBarFill {
+  width: 0%; height: 100%; background: linear-gradient(90deg, #38bdf8, #4ade80);
+  transition: width 0.08s linear;
+}
+/* FPS counter (bottom-left). */
+#fpsCounter {
+  position: absolute; left: 14px; bottom: 14px; z-index: 6;
+  padding: 6px 10px; border-radius: 8px;
+  background: rgba(10, 16, 30, 0.82);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #4ade80; font: 700 12px/1.2 Consolas, monospace;
+  pointer-events: none; text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+}
+/* Red vignette that flashes when the car crashes. */
+#damageFlash {
+  position: absolute; inset: 0; background: radial-gradient(circle, transparent 40%, rgba(239,68,68,0.52) 100%);
+  pointer-events: none; opacity: 0; transition: opacity 0.2s;
+}
+/* "-N COINS" popup shown after a crash. */
+#penaltyPopup {
+  position: absolute; top: 24%; left: 50%; transform: translateX(-50%);
+  font-size: 36px; font-weight: 900; color: #f87171;
+  text-shadow: 0 4px 16px rgba(0,0,0,0.95);
+  pointer-events: none; opacity: 0; transition: opacity 0.2s, transform 0.2s;
+}
+/* Controls hint bar (bottom-centre). */
+#controls-hint {
+  position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+  background: rgba(10, 16, 30, 0.85); color: #e2e8f0; padding: 8px 18px;
+  border-radius: 24px; font-size: 13px; pointer-events: none;
+  border: 1px solid rgba(255,255,255,0.15); white-space: nowrap;
+}
+/* Start / pause / result menu that covers the game. */
+#overlay {
+  position: absolute; inset: 0; background: rgba(8, 12, 24, 0.88);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: white; text-align: center; padding: 20px;
+}
+#overlay.hidden { display: none; }
+#overlay h1 { font-size: 40px; margin-bottom: 10px; color: #fbbf24; letter-spacing: 1px; }
+#overlay p { font-size: 17px; max-width: 640px; line-height: 1.6; color: #e2e8f0; }
+/* Buttons: START, RESTART, EXIT. */
+button {
+  margin-top: 18px; padding: 13px 40px; font-size: 18px; font-weight: bold;
+  border: none; border-radius: 10px; background: linear-gradient(135deg, #f59e0b, #dc2626);
+  color: #fff; cursor: pointer; box-shadow: 0 6px 20px rgba(245,158,11,0.4);
+}
+button:hover { transform: scale(1.04); }
+#exitBtn {
+  position: absolute; top: 112px; right: 16px; z-index: 5;
+  margin: 0; padding: 9px 20px; font-size: 14px;
+  background: linear-gradient(135deg, #475569, #1e293b);
+  border: 1px solid rgba(255,255,255,0.25);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+  display: none;
+}
+#restartBtn { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+#overlayActions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+#overlayActions button { min-width: 170px; }
