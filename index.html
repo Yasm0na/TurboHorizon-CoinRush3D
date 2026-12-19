@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Turbo Horizon: Coin Rush 3D</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="damageFlash"></div>
+  <div id="fpsCounter">FPS: --</div>
+  <div id="penaltyPopup">CRASH!</div>
+  <button id="exitBtn" type="button">EXIT</button>
+
+  <div id="hud">
+    <div class="panel">
+      <div class="stat">Coins: <span id="coins" class="gold">0 / 40</span></div>
+      <div class="stat">Score: <span id="score">0</span></div>
+      <div class="stat">Difficulty: <span id="difficulty" class="green">LVL 1 (Normal)</span></div>
+    </div>
+
+    <div class="panel" style="text-align:center; min-width: 220px;">
+      <div class="stat">Time Left: <span id="timer" class="cyan">90.0</span>s</div>
+      <div class="stat">Distance: <span id="dist" class="green">0 / 3000m</span></div>
+      <div id="progressBarBg"><div id="progressBarFill"></div></div>
+      <div class="stat" style="margin-top:6px;">Traffic: <span id="trafficCount" class="orange">7 Cars</span></div>
+    </div>
+
+    <div class="panel">
+      <div class="stat">Speed: <span id="speedometer" class="cyan">0</span> km/h</div>
+      <div class="stat">Camera: <span id="camMode" class="cyan">3rd Person</span></div>
+      <div class="stat">Nitro: <span id="nitroStatus" class="gold">READY (Click)</span></div>
+    </div>
+  </div>
+
+  <div id="controls-hint">
+    <b>WASD / Arrows:</b> Smooth Drive &nbsp;|&nbsp;
+    <b>Left Click:</b> Nitro &nbsp;|&nbsp; <b>Right-Drag:</b> Orbit (Orbit Mode) &nbsp;|&nbsp; <b>C:</b> Camera &nbsp;|&nbsp; <b>M:</b> Music / Sound On-Off
+  </div>
+
+  <div id="overlay">
+    <h1 id="overlayTitle">TURBO HORIZON: COIN RUSH 3D</h1>
+    <p id="overlayMsg">
+      <b>3000m Endurance Highway!</b> Collect at least <b>40 Coins</b> and cross the finish line within <b>90 seconds</b>.<br>
+      Right 2 lanes = Same-direction traffic | Left 2 lanes = Fast oncoming traffic.<br>
+      Traffic escalates up to <b>28 cars</b> — avoid crashes and collect coins to reach the goal!
+    </p>
+    <div id="overlayActions">
+      <button id="startBtn">START RACE</button>
+      <button id="restartBtn" type="button" style="display:none">RESTART</button>
+    </div>
+  </div>
+
+  <!-- Three.js r128 (local copy). If it is missing, fall back to the CDN. -->
+  <script src="libs/three.min.js"></script>
+  <script>
+    if (typeof THREE === 'undefined') {
+      document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');
+    }
+  </script>
+
+  <!-- Game scripts: the ORDER matters (each file uses variables from the files above it). -->
+  <script src="js/audio.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/lighting.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/textures.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/vehicles.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/loop.js"></script>
+</body>
+</html>
